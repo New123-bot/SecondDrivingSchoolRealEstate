@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net: Default Deny All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Dynamic Content Collections ---
+    
+    match /homeDrivingCard/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /homeRealEstateCard/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /whyChooseItems/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /updateCards/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /drivingServices/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /drivingPackages/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /drivingInstructors/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /drivingFaqs/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /properties/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /realEstateServices/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /neighborhoods/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /realEstateFaqs/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /testimonials/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /businessInfo/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // --- Contact submissions (anyone can create, only admin can manage) ---
+    match /contactSubmissions/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isSignedIn();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "JS Business Group",
+  "description": "Professional Driving School & Trusted Real Estate Services under a single group.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

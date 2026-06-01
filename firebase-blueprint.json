@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "HomeDrivingCard": {
+      "title": "Home Driving Card",
+      "description": "Content for the driving academy card/section on the home page",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the section" },
+        "description": { "type": "string", "description": "Description of the section" },
+        "stat1": { "type": "string", "description": "Stat indicator 1 (e.g. 95%)" },
+        "stat2": { "type": "string", "description": "Stat indicator 2 (e.g. 500+)" },
+        "buttonText": { "type": "string", "description": "Text on the primary CTA button" },
+        "buttonLink": { "type": "string", "description": "Path or URL pointing to detail page" },
+        "imageUrl": { "type": "string", "description": "URL of the representative card head" },
+        "displayOrder": { "type": "number", "description": "Order of rendering" },
+        "active": { "type": "boolean", "description": "Whether this card is shown" }
+      },
+      "required": ["title", "description", "buttonText", "buttonLink"]
+    },
+    "HomeRealEstateCard": {
+      "title": "Home Real Estate Card",
+      "description": "Content for the real estate broker card/section on the home page",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the section" },
+        "description": { "type": "string", "description": "Description of the section" },
+        "stat1": { "type": "string", "description": "Stat indicator 1 (e.g. 200+)" },
+        "stat2": { "type": "string", "description": "Stat indicator 2 (e.g. 15Y+)" },
+        "buttonText": { "type": "string", "description": "Text on the primary CTA button" },
+        "buttonLink": { "type": "string", "description": "Path or URL pointing to detail page" },
+        "imageUrl": { "type": "string", "description": "URL of the representative card head" },
+        "displayOrder": { "type": "number", "description": "Order of rendering" },
+        "active": { "type": "boolean", "description": "Whether this card is shown" }
+      },
+      "required": ["title", "description", "buttonText", "buttonLink"]
+    },
+    "WhyChooseItem": {
+      "title": "Why Choose Item",
+      "description": "Benefits or reasons cards shown on Home Page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "iconName": { "type": "string", "description": "Lucide React icon name" },
+        "title": { "type": "string", "description": "Title text" },
+        "description": { "type": "string", "description": "Body text" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["iconName", "title", "description", "displayOrder"]
+    },
+    "UpdateCard": {
+      "title": "Latest Update Card",
+      "description": "Highlight updates shown for driving / realestate branches",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["driving", "realestate"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "ctaLink": { "type": "string" },
+        "expiryDate": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["businessType", "title", "description", "badgeText", "ctaLink", "active"]
+    },
+    "DrivingService": {
+      "title": "Driving School Service",
+      "description": "Services offered by the Driving Safety Academy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "duration": { "type": "string" },
+        "price": { "type": "number" },
+        "priceBadge": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "description", "iconName", "price", "displayOrder", "active"]
+    },
+    "DrivingPackage": {
+      "title": "Driving School Package",
+      "description": "Bundled package tiers for driving training",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "hoursIncluded": { "type": "number" },
+        "features": { "type": "array" },
+        "price": { "type": "number" },
+        "isRecommended": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "price", "features", "displayOrder", "active"]
+    },
+    "DrivingInstructor": {
+      "title": "Driving Academy Instructor",
+      "description": "Credentials and bio for certified driving instructors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "experience": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "availability": { "type": "string", "enum": ["Available", "Busy", "On Leave"] },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "experience", "availability", "displayOrder", "active"]
+    },
+    "DrivingFaq": {
+      "title": "Driving School FAQ",
+      "description": "Frequently asked questions for Driving Academy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["question", "answer", "displayOrder", "active"]
+    },
+    "Property": {
+      "title": "Real Estate Property",
+      "description": "Properties for sale or pending in the regional market",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "address": { "type": "string" },
+        "price": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "sqft": { "type": "number" },
+        "propertyType": { "type": "string", "enum": ["House", "Condo", "Townhouse", "Land", "Commercial", "Apartment"] },
+        "status": { "type": "string", "enum": ["For Sale", "Pending", "Sold"] },
+        "mainImage": { "type": "string" },
+        "additionalImages": { "type": "array" },
+        "description": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["address", "price", "bedrooms", "bathrooms", "sqft", "propertyType", "status", "mainImage", "displayOrder", "active"]
+    },
+    "RealEstateService": {
+      "title": "Real Estate Service",
+      "description": "Professional services of J&S Brokerage",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "benefits": { "type": "array" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "description", "iconName", "displayOrder", "active"]
+    },
+    "Neighborhood": {
+      "title": "Suburban Neighborhood Guide",
+      "description": "Descriptions and pricing ranges for regional areas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "priceRange": { "type": "string" },
+        "vibe": { "type": "string" },
+        "schoolRating": { "type": "string" },
+        "commuteTime": { "type": "string" },
+        "amenities": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "featuredPropertyIds": { "type": "array" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "priceRange", "vibe", "displayOrder", "active"]
+    },
+    "RealEstateFaq": {
+      "title": "Real Estate FAQ",
+      "description": "FAQ questions for J&S Brokerage Agency",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["question", "answer", "displayOrder", "active"]
+    },
+    "Testimonial": {
+      "title": "Client Testimonial",
+      "description": "Rating and feedback from our clients",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["Driving School", "Real Estate", "Combined"] },
+        "rating": { "type": "number" },
+        "content": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "featuredOnHome": { "type": "boolean" },
+        "pagePlacement": { "type": "string", "enum": ["Driving Page", "Real Estate Page", "Both"] },
+        "dateReceived": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["clientName", "businessType", "rating", "content", "featuredOnHome", "pagePlacement", "active"]
+    },
+    "ContactSubmission": {
+      "title": "Contact Form Submission",
+      "description": "Submissions from the general contact callback form",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "serviceInterest": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["Unread", "Read", "Replied"] },
+        "internalNotes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "phone", "message", "status", "createdAt"]
+    },
+    "BusinessInfo": {
+      "title": "Business Information Structure",
+      "description": "Static details, hours, links, and operational metadata",
+      "type": "object",
+      "properties": {
+        "drivingSchool": { "type": "object" },
+        "realEstate": { "type": "object" },
+        "socialLinks": { "type": "object" },
+        "licenseInfo": { "type": "string" },
+        "copyrightText": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["licenseInfo", "copyrightText"]
+    }
+  },
+  "firestore": {
+    "homeDrivingCard": { "schema": "HomeDrivingCard", "description": "Single-document configuration with ID 'main'" },
+    "homeRealEstateCard": { "schema": "HomeRealEstateCard", "description": "Single-document configuration with ID 'main'" },
+    "whyChooseItems": { "schema": "WhyChooseItem", "description": "A collection of value-add dynamic cards" },
+    "updateCards": { "schema": "UpdateCard", "description": "Highlight updates for driving/real estate branches in home page (max 2)" },
+    "drivingServices": { "schema": "DrivingService", "description": "Collection of available lessons services" },
+    "drivingPackages": { "schema": "DrivingPackage", "description": "Bundled pricing tiers for driving school" },
+    "drivingInstructors": { "schema": "DrivingInstructor", "description": "Credentials and experience summaries" },
+    "drivingFaqs": { "schema": "DrivingFaq", "description": "Frequently asked academy inquiries" },
+    "properties": { "schema": "Property", "description": "Properties on regional market" },
+    "realEstateServices": { "schema": "RealEstateService", "description": "Core listing and planning systems" },
+    "neighborhoods": { "schema": "Neighborhood", "description": "Informaton on regional suburbs and properties" },
+    "realEstateFaqs": { "schema": "RealEstateFaq", "description": "Frequently asked brokerage questions" },
+    "testimonials": { "schema": "Testimonial", "description": "User reviews with placement permissions" },
+    "contactSubmissions": { "schema": "ContactSubmission", "description": "Contact messages compiled" },
+    "businessInfo": { "schema": "BusinessInfo", "description": "Single-document info collection with ID 'main'" }
+  }
+}
